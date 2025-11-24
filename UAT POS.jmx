@@ -1,0 +1,825 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.4">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="ProdPOSParamDownload" enabled="true">
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <stringProp name="TestPlan.comments"></stringProp>
+      <stringProp name="TestPlan.user_define_classpath"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads"></stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="AppDownload" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;125201305552&quot;,&#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.2.47&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2320123325&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VALOR110&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;NOT-CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingByKarthickRaja&quot;&#xd;
+&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/app/?epi=2117902046&amp;action=DOWNLOAD&amp;pkgid=86</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="AppDownloadCopy" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;125201305552&quot;,&#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.2.47&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2117902046&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VALOR110&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;NOT-CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingByKarthickRaja&quot;&#xd;
+&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/app/?epi=2117902046&amp;action=DOWNLOAD&amp;pkgid=86</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ParamDownload" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;B98C00057002&quot;,    &#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.1.20&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2301239981&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VP100&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingBySaravanakumar&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=2301239981&amp;action=DOWNLOAD&amp;pkgid=1997</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="LogoDownloadDemo" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;B98C00057010&quot;,    &#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.1.20&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2501001474&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VALOR110&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingByKarthickRaja&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=2216512488&amp;action=DOWNLOAD&amp;pkgid=376</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="LogUpload" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+  &quot;epi&quot;:&quot;2227902136&quot;,&#xd;
+  &quot;serial_no&quot;:&quot;118213114375&quot;,&#xd;
+  &quot;logtype&quot;:&quot;PP_LOG&quot;,&#xd;
+  &quot;loginfo&quot;: [&#xd;
+    {&#xd;
+      &quot;START_TIME&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;END_TIME&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;ALRDY_CONN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CONN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;ALREADY_OPEN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CLOSE_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;SEND_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;REC_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;REC_TIMEOUT_REBOOT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CANCEL_TIME&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;MESSAGE1&quot;: &quot;asdas&quot;,&#xd;
+      &quot;MESSAGE2&quot;: &quot;Mesage 3&quot;,&#xd;
+      &quot;MESSAGE3&quot;: &quot;Success&quot;&#xd;
+    },&#xd;
+        {&#xd;
+      &quot;START_TIME&quot;: &quot;18:59:24&quot;,&#xd;
+      &quot;END_TIME&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;ALRDY_CONN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CONN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;ALREADY_OPEN_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CLOSE_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;SEND_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;REC_TIMEOUT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;REC_TIMEOUT_REBOOT&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;CANCEL_TIME&quot;: &quot;14:59:24&quot;,&#xd;
+      &quot;MESSAGE1&quot;: &quot;asdas&quot;,&#xd;
+      &quot;MESSAGE2&quot;: &quot;Mesage 3&quot;,&#xd;
+      &quot;MESSAGE3&quot;: &quot;Success&quot;&#xd;
+    }&#xd;
+  ],&#xd;
+  &quot;deviceinfo&quot;: [&#xd;
+      { &quot;SERIAL_NO&quot;:    &quot;B98C00057006&quot;,        &#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.2.47&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2227902136&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VALOR110&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;Non-CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingByKarthickRaja&quot;&#xd;
+      }&#xd;
+  ]&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms.isoaccess.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=2227902136&amp;action=LogManagement&amp;operation=WriteLog</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="HeartBeat" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;B99300129105&quot;,    &#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.2.47&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2319926841&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VP100&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;Non-CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingBySaravanakumar&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-staging.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/heartbeat/HeartBeat.php</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Rirmwire Download" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;B98100000179&quot;,    &#xd;
+        &quot;KERNEL&quot;:       &quot;VR0132-20190903&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;VRB017-20191218&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;: &quot;VR0228-20191022&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;VR5220-20210422&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;VR0235-20210205 &quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;VEGA3000&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;v1.2.47&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;2117902046&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;11122021000641&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;WiFi&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;79&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;VALOR110&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;Portable&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;50&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;Battery Not Charging&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;262 MB&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;102 MB&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;115 MB&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;36 MB&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;Non-CONNECTED&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;TestingByKarthickRaja&quot;&#xd;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/heartbeat/HeartBeat.php</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename"></stringProp>
+      </ResultCollector>
+      <hashTree/>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="UAT POS" enabled="true">
+        <stringProp name="ThreadGroup.num_threads">2</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">30</stringProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"></stringProp>
+        <stringProp name="ThreadGroup.delay"></stringProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="PackageGetCall" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=${epi}&amp;action=REQUEST&amp;did=auto</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="TestPlan.comments">2310077754</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config" enabled="true">
+            <stringProp name="delimiter">,</stringProp>
+            <stringProp name="fileEncoding"></stringProp>
+            <stringProp name="filename">C:\Mobile 2.0 perf\POSDataExecution.csv</stringProp>
+            <boolProp name="ignoreFirstLine">false</boolProp>
+            <boolProp name="quotedData">false</boolProp>
+            <boolProp name="recycle">true</boolProp>
+            <stringProp name="shareMode">shareMode.all</stringProp>
+            <boolProp name="stopThread">false</boolProp>
+            <stringProp name="variableNames">epi</stringProp>
+          </CSVDataSet>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">package_id</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.app_package_id</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOTFound</stringProp>
+          </JSONPostProcessor>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="UAT_AppDownload" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;${serialNo}&quot;,&#xd;
+        &quot;KERNEL&quot;:       &quot;${Kernel}&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;${cls_kernel}&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;${emv_kernel}&quot;,&#xd;
+        &quot;BIOS&quot;:         &quot;${bios}&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;${rootfs}&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;${boot_uid}&quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;${device_model}&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;${appv}&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;${epiId}&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;${rdt}&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;${media}&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;${signal}&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;${devicename}&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;${devicetype}&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;${batteryP}&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;${batterS}&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;${DTS}&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;${DUS}&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;${ramtotal}&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;${ramused}&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;${pimpad}&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;DOWNLOAD&quot;&#xd;
+&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/app/?epi=${epi}&amp;action=DOWNLOAD&amp;pkgid=${package_id}</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="TestPlan.comments">serialNo,Kernel,cls_kernel,emv_kernel,bios,rootfs,boot_uid,device_model,appv,epiId,rdt,media,signal,devicename,devicetype,batteryP,batterS,DTS,DUS,ramtotal,ramused,pimpad</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set Config" enabled="true">
+            <stringProp name="filename">C:\Mobile 2.0 perf\ParamDownload.csv</stringProp>
+            <stringProp name="fileEncoding"></stringProp>
+            <stringProp name="variableNames">serialNo,Kernel,cls_kernel,emv_kernel,bios,rootfs,boot_uid,device_model,appv,epiId,rdt,media,signal,devicename,devicetype,batteryP,batterS,DTS,DUS,ramtotal,ramused,pimpad</stringProp>
+            <boolProp name="ignoreFirstLine">false</boolProp>
+            <stringProp name="delimiter">,</stringProp>
+            <boolProp name="quotedData">false</boolProp>
+            <boolProp name="recycle">true</boolProp>
+            <boolProp name="stopThread">false</boolProp>
+            <stringProp name="shareMode">shareMode.all</stringProp>
+          </CSVDataSet>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="AppStatusUpdate" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/app/?epi=${epi}&amp;action=DONE&amp;pkgid=auto</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="Param Download" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{&#xd;
+        &quot;SERIAL_NO&quot;:    &quot;${serialNo}&quot;,&#xd;
+        &quot;KERNEL&quot;:       &quot;${Kernel}&quot;,&#xd;
+        &quot;CLS_KERNEL&quot;:   &quot;${cls_kernel}&quot;,&#xd;
+        &quot;EMV_KERNEL&quot;:   &quot;VRA014-20190917&quot;,&#xd;
+        &quot;BIOS&quot;:         &quot;${bios}&quot;,&#xd;
+        &quot;ROOTFS&quot;:       &quot;${rootfs}&quot;,&#xd;
+        &quot;BOOT_ULD&quot;:     &quot;${boot_uid}&quot;,&#xd;
+        &quot;DEVICE_MODEL&quot;: &quot;${device_model}&quot;,&#xd;
+        &quot;APP_VERSION&quot;:  &quot;${appv}&quot;,&#xd;
+        &quot;EPI_ID&quot;:       &quot;${epiId}&quot;,&#xd;
+        &quot;REBOOT_DATE_TIME&quot;:  &quot;${rdt}&quot;,&#xd;
+        &quot;MEDIA&quot;:        &quot;${media}&quot;,&#xd;
+        &quot;SIGNAL&quot;:       &quot;${signal}&quot;,&#xd;
+        &quot;DEVICE_NAME&quot;:  &quot;${devicename}&quot;,&#xd;
+        &quot;DEVICE_TYPE&quot;:  &quot;${devicetype}&quot;,&#xd;
+        &quot;BATTERY_PERCENT&quot;:      &quot;${batteryP}&quot;,&#xd;
+        &quot;BATTERY_STATUS&quot;:       &quot;${batterS}&quot;,&#xd;
+        &quot;DISK_TOTAL_SIZE&quot;:      &quot;${DTS}&quot;,&#xd;
+        &quot;DISK_USED_SIZE&quot;:       &quot;${DUS}&quot;,&#xd;
+        &quot;RAM_TOTAL_SIZE&quot;:       &quot;${ramtotal}&quot;,&#xd;
+        &quot;RAM_USED_SIZE&quot;:        &quot;${ramused}&quot;,&#xd;
+        &quot;PINPAD_STATE&quot;: &quot;${pimpad}&quot;, &#xd;
+        &quot;SERVICE&quot;: &quot;DOWNLOAD&quot;&#xd;
+&#xd;
+}&#xd;
+</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=${epi}&amp;action=DOWNLOAD&amp;pkgid=${package_id}</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+          <stringProp name="TestPlan.comments">https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=${epi}&amp;action=DOWNLOAD&amp;pkgid=${package_id}</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="ParamStatusUpdate" enabled="true">
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables" enabled="true">
+            <collectionProp name="Arguments.arguments"/>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">tms-dev.valorpaytech.com</stringProp>
+          <stringProp name="HTTPSampler.port">4430</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding"></stringProp>
+          <stringProp name="HTTPSampler.path">/1.0.0/param/?epi=${epi}&amp;action=DONE&amp;pkgid=auto</stringProp>
+          <stringProp name="HTTPSampler.method">GET</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"></stringProp>
+          <stringProp name="HTTPSampler.connect_timeout"></stringProp>
+          <stringProp name="HTTPSampler.response_timeout"></stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>true</responseData>
+              <samplerData>false</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>false</responseHeaders>
+              <requestHeaders>false</requestHeaders>
+              <responseDataOnError>false</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename">C:\Mobile 2.0 perf\pos.csv</stringProp>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

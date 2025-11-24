@@ -1,0 +1,11 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1763985215398,1238,PackageGetCall,200,OK,UAT POS 2-1,text,true,,752,215,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124361&action=REQUEST&did=auto,1238,0,651
+1763985216639,350,UAT_AppDownload,200,OK,UAT POS 2-1,text,true,,575,1147,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/app/?epi=2320124361&action=DOWNLOAD&pkgid=4427,350,0,0
+1763985216989,910,AppStatusUpdate,200,OK,UAT POS 2-1,text,true,,563,212,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/app/?epi=2320124361&action=DONE&pkgid=auto,910,0,428
+1763985217899,2268,Param Download,200,OK,UAT POS 2-1,text,true,,21207,1150,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124361&action=DOWNLOAD&pkgid=4427,2268,0,0
+1763985220168,520,ParamStatusUpdate,200,OK,UAT POS 2-1,text,true,,549,214,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124361&action=DONE&pkgid=auto,519,0,0
+1763985230399,987,PackageGetCall,200,OK,UAT POS 2-2,text,true,,752,215,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124363&action=REQUEST&did=auto,987,0,447
+1763985231386,348,UAT_AppDownload,200,OK,UAT POS 2-2,text,true,,575,1107,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/app/?epi=2320124363&action=DOWNLOAD&pkgid=4408,347,0,0
+1763985231735,897,AppStatusUpdate,200,OK,UAT POS 2-2,text,true,,563,212,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/app/?epi=2320124363&action=DONE&pkgid=auto,897,0,430
+1763985232633,1968,Param Download,200,OK,UAT POS 2-2,text,true,,20663,1110,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124363&action=DOWNLOAD&pkgid=4408,1968,0,0
+1763985234602,522,ParamStatusUpdate,200,OK,UAT POS 2-2,text,true,,549,214,1,1,https://tms-dev.valorpaytech.com:4430/1.0.0/param/?epi=2320124363&action=DONE&pkgid=auto,522,0,0
